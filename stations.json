@@ -1,0 +1,1558 @@
+{
+  "generated": "2026-12-01",
+  "regenerate": "python3 tools/build-stations.py (yearly, after new predictions are published)",
+  "source": "Maritime Safety Queensland tide predictions, data.qld.gov.au (CC-BY-4.0)",
+  "timeZone": "UTC+10:00 (AEST, no daylight saving)",
+  "stations": [
+    {
+      "id": "101584",
+      "name": "Abbot Point",
+      "latitude": -19.85,
+      "longitude": 148.0833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "abbot-point-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "abbot-point-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "101804",
+      "name": "Amrun",
+      "latitude": -12.9167,
+      "longitude": 141.6,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "amrun-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "amrun-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "042023A",
+      "name": "Aurukun Archer River",
+      "latitude": -13.3667,
+      "longitude": 141.7167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "aurukun-archer-river-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "aurukun-archer-river-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100544",
+      "name": "Badu Island",
+      "latitude": -10.1667,
+      "longitude": 142.1667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "badu-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "badu-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100547",
+      "name": "Boigu Island",
+      "latitude": -9.2167,
+      "longitude": 142.2167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "boigu-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "boigu-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "057024A",
+      "name": "Booby Island",
+      "latitude": -10.6,
+      "longitude": 141.9167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "booby-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "booby-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "061007A",
+      "name": "Bowen",
+      "latitude": -20.0167,
+      "longitude": 148.25,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "bowen-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "bowen-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "046046A",
+      "name": "Brisbane Bar",
+      "latitude": -27.4,
+      "longitude": 153.15,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "brisbane-bar-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "brisbane-bar-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "030014A",
+      "name": "Bugatti Reef Outer",
+      "latitude": -20.0833,
+      "longitude": 150.3,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "bugatti-reef-outer-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "bugatti-reef-outer-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "051011A",
+      "name": "Bundaberg",
+      "latitude": -24.7667,
+      "longitude": 152.3667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "bundaberg-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "bundaberg-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "051010A",
+      "name": "Burnett Heads",
+      "latitude": -24.75,
+      "longitude": 152.4,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "burnett-heads-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "burnett-heads-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100280",
+      "name": "Cairns",
+      "latitude": -16.9167,
+      "longitude": 145.7667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "cairns-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "cairns-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "101363",
+      "name": "Cairns Beacon C1",
+      "latitude": -16.8167,
+      "longitude": 145.8167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "cairns-beacon-c1-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "cairns-beacon-c1-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "067001A",
+      "name": "Cape Flattery",
+      "latitude": -14.95,
+      "longitude": 145.3,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "cape-flattery-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "cape-flattery-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "035012A",
+      "name": "Cardwell",
+      "latitude": -18.25,
+      "longitude": 146.0167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "cardwell-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "cardwell-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "035002B",
+      "name": "Clump Point",
+      "latitude": -17.85,
+      "longitude": 146.1,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "clump-point-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "clump-point-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100551",
+      "name": "Coconut Island (Poruma)",
+      "latitude": -10.0333,
+      "longitude": 143.05,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "coconut-island-poruma-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "coconut-island-poruma-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "066003A",
+      "name": "Cooktown",
+      "latitude": -15.45,
+      "longitude": 145.2333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "cooktown-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "cooktown-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100554",
+      "name": "Darnley Island (Erub)",
+      "latitude": -9.5833,
+      "longitude": 143.75,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "darnley-island-erub-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "darnley-island-erub-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100546",
+      "name": "Dauan Island",
+      "latitude": -9.4,
+      "longitude": 142.5333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "dauan-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "dauan-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "008006A",
+      "name": "Deep Water Bend Pine River",
+      "latitude": -27.2833,
+      "longitude": 153.0333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "deep-water-bend-pine-river-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "deep-water-bend-pine-river-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "052003B",
+      "name": "Fisherman's Landing",
+      "latitude": -23.7833,
+      "longitude": 151.1667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "fisherman-s-landing-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "fisherman-s-landing-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "052027A",
+      "name": "Gladstone Auckland Point",
+      "latitude": -23.8167,
+      "longitude": 151.25,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "gladstone-auckland-point-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "gladstone-auckland-point-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "045044A",
+      "name": "Gold Coast Seaway",
+      "latitude": -27.9333,
+      "longitude": 153.4167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "gold-coast-seaway-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "gold-coast-seaway-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100248",
+      "name": "Golding Channel",
+      "latitude": -23.9333,
+      "longitude": 151.45,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "golding-reciprocal-f-l-gladstone-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "golding-reciprocal-f-l-gladstone-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "057025A",
+      "name": "Goods Island",
+      "latitude": -10.5667,
+      "longitude": 142.15,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "goods-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "goods-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "060010A",
+      "name": "Half Tide Tug Harbour",
+      "latitude": -21.2833,
+      "longitude": 149.3,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "half-tide-tug-harbour-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "half-tide-tug-harbour-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100541",
+      "name": "Hammond Island",
+      "latitude": -10.55,
+      "longitude": 142.2167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "hammond-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": null,
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": []
+    },
+    {
+      "id": "060008A",
+      "name": "Hay Point",
+      "latitude": -21.2667,
+      "longitude": 149.3,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "hay-point-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "hay-point-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100036",
+      "name": "Inscription Point Sweers Island",
+      "latitude": -17.1,
+      "longitude": 139.5833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "inscription-point-sweers-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "inscription-point-sweers-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "071004A",
+      "name": "Karumba",
+      "latitude": -17.4833,
+      "longitude": 140.8333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "karumba-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "karumba-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "071007A",
+      "name": "Karumba Bar",
+      "latitude": -17.4167,
+      "longitude": 140.7167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "karumba-bar-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "karumba-bar-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100074",
+      "name": "Kingfisher Bay Jetty",
+      "latitude": -25.3833,
+      "longitude": 153.0167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "kingfisher-bay-jetty-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "kingfisher-bay-jetty-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100542",
+      "name": "Kubin (Moa Island)",
+      "latitude": -10.2333,
+      "longitude": 142.2,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "kubin-moa-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "kubin-moa-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100007",
+      "name": "Leggatt Island",
+      "latitude": -14.5167,
+      "longitude": 144.85,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "leggatt-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "leggatt-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "042002A",
+      "name": "Lizard Island",
+      "latitude": -14.6667,
+      "longitude": 145.4333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "lizard-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "lizard-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "062006A",
+      "name": "Lucinda",
+      "latitude": -18.5167,
+      "longitude": 146.3833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "lucinda-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "lucinda-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100545",
+      "name": "Mabuiag Island",
+      "latitude": -9.95,
+      "longitude": 142.2,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "mabuiag-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "mabuiag-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100826",
+      "name": "Mackay",
+      "latitude": -21.1,
+      "longitude": 149.2167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "mackay-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "mackay-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2011,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "011008A",
+      "name": "Mooloolaba",
+      "latitude": -26.6833,
+      "longitude": 153.1333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "mooloolaba-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "mooloolaba-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "074011A",
+      "name": "Mornington Island",
+      "latitude": -16.6667,
+      "longitude": 139.1667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "mornington-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": null,
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": []
+    },
+    {
+      "id": "041014A",
+      "name": "Mossman",
+      "latitude": -16.4167,
+      "longitude": 145.4,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "mossman-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "mossman-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "063012A",
+      "name": "Mourilyan",
+      "latitude": -17.5833,
+      "longitude": 146.1167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "mourilyan-tide-gauge-predicted-high-low-data",
+      "intervalDataset": null,
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": []
+    },
+    {
+      "id": "100555",
+      "name": "Murray Island (Meer)",
+      "latitude": -9.9,
+      "longitude": 144.0333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "murray-island-meer-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "murray-island-meer-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "070019G",
+      "name": "No 2 Beacon Weipa",
+      "latitude": -12.6833,
+      "longitude": 141.7,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "no-2-beacon-weipa-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "no-2-beacon-weipa-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "012023A",
+      "name": "Noosa Head",
+      "latitude": -26.3667,
+      "longitude": 153.1,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "noosa-head-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "noosa-head-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "101343",
+      "name": "North Cardinal Beacon Townsville",
+      "latitude": -19.1167,
+      "longitude": 146.9,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "north-cardinal-beacon-townsville-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "north-cardinal-beacon-townsville-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "046047A",
+      "name": "Pinkenba",
+      "latitude": -27.4167,
+      "longitude": 153.1167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "pinkenba-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "pinkenba-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "050008A",
+      "name": "Port Alma",
+      "latitude": -23.5833,
+      "longitude": 150.85,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "port-alma-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "port-alma-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100923",
+      "name": "Port Douglas",
+      "latitude": -16.4833,
+      "longitude": 145.45,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "port-douglas-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "port-douglas-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "046006I",
+      "name": "Port Office Brisbane River",
+      "latitude": -27.4667,
+      "longitude": 153.0167,
+      "datum": "LOW WATER DATUM",
+      "highLowDataset": "port-office-brisbane-river-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "port-office-brisbane-river-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "057026A",
+      "name": "Red Island Point Bamaga",
+      "latitude": -10.8333,
+      "longitude": 142.3667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "red-island-point-bamaga-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "red-island-point-bamaga-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "024011A",
+      "name": "Rosslyn Bay",
+      "latitude": -23.15,
+      "longitude": 150.7833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "rosslyn-bay-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "rosslyn-bay-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100548",
+      "name": "Saibai Island",
+      "latitude": -9.3667,
+      "longitude": 142.6,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "saibai-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "saibai-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "048002B",
+      "name": "Scarborough",
+      "latitude": -27.1833,
+      "longitude": 153.1,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "scarborough-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "scarborough-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100903",
+      "name": "Shorncliffe",
+      "latitude": -27.3167,
+      "longitude": 153.0833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "shorncliffe-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "shorncliffe-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "030003A",
+      "name": "Shute Harbour",
+      "latitude": -20.2833,
+      "longitude": 148.7833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "shute-harbour-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "shute-harbour-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100029",
+      "name": "Skardon River",
+      "latitude": -11.75,
+      "longitude": 142.0667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "skardon-river-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "skardon-river-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "101203",
+      "name": "Skardon River Offshore",
+      "latitude": -11.75,
+      "longitude": 141.9833,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "skardon-river-offshore-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "skardon-river-offshore-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "052026A",
+      "name": "South Trees",
+      "latitude": -23.85,
+      "longitude": 151.3,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "south-trees-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "south-trees-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100035",
+      "name": "Southport",
+      "latitude": -27.9667,
+      "longitude": 153.4167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "southport-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "southport-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100543",
+      "name": "St Pauls (Moa Island)",
+      "latitude": -10.1833,
+      "longitude": 142.3333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "st-pauls-moa-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "st-pauls-moa-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100553",
+      "name": "Stephens Island (Ugar)",
+      "latitude": -9.5,
+      "longitude": 143.5333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "stephens-island-ugar-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "stephens-island-ugar-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100550",
+      "name": "Sue Island (Warraber)",
+      "latitude": -10.2,
+      "longitude": 142.8167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "sue-island-warraber-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "sue-island-warraber-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "101023",
+      "name": "Tangalooma Jetty",
+      "latitude": -27.1667,
+      "longitude": 153.3667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "tangalooma-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "tangalooma-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "057022B",
+      "name": "Thursday Island",
+      "latitude": -10.5833,
+      "longitude": 142.2167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "thursday-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": null,
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": []
+    },
+    {
+      "id": "013003A",
+      "name": "Tin Can Bay Snapper Creek",
+      "latitude": -25.9,
+      "longitude": 153.0,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "tin-can-bay-snapper-creek-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "tin-can-bay-snapper-creek-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100447",
+      "name": "Townsville",
+      "latitude": -19.2333,
+      "longitude": 146.8333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "townsville-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "townsville-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "057027A",
+      "name": "Twin Island",
+      "latitude": -10.4667,
+      "longitude": 142.4333,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "twin-island-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "twin-island-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "058009B",
+      "name": "Urangan",
+      "latitude": -25.2833,
+      "longitude": 152.9,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "urangan-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "urangan-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100033",
+      "name": "Urangan Fairway Beacon",
+      "latitude": -25.1333,
+      "longitude": 152.8167,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "urangan-fairway-beacon-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "urangan-fairway-beacon-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "014004A",
+      "name": "Waddy Point K'gari",
+      "latitude": -24.9667,
+      "longitude": 153.35,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "waddy-point-k-gari-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "waddy-point-k-gari-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026,
+        2027
+      ],
+      "intervalYears": [
+        2001,
+        2011,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "id": "100281",
+      "name": "Weipa",
+      "latitude": -12.6667,
+      "longitude": 141.85,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "weipa-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "weipa-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100549",
+      "name": "Yam Island (Iama)",
+      "latitude": -9.9,
+      "longitude": 142.7667,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "yam-island-iama-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "yam-island-iama-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "100552",
+      "name": "Yorke Island (Masig)",
+      "latitude": -9.7333,
+      "longitude": 143.4,
+      "datum": "LOWEST ASTRONOMICAL TIDE",
+      "highLowDataset": "yorke-island-masig-tide-gauge-predicted-high-low-data",
+      "intervalDataset": "yorke-island-masig-tide-gauge-predicted-interval-data",
+      "highLowYears": [
+        2026
+      ],
+      "intervalYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    }
+  ]
+}
