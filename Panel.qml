@@ -60,10 +60,11 @@ Panel {
       root.bar.centerHoverRevealSuppressed = value
   }
 
-  // Parsed Open-Meteo Marine response. Kept on failure so stale data stays
-  // visible until the next successful fetch.
-  property var marineReport: null
-  property int marineRetries: 0
+  // Tide report built from the CKAN datastore (see Model.buildReport). Kept on
+  // failure so stale data stays visible until the next successful fetch.
+  property var tideReport: null
+  property int fetchRetries: 0
+  property bool fetchFailed: false
 
   // Ticks so "next tide", countdown, and current height track wall time.
   property var now: new Date()
@@ -85,12 +86,29 @@ Panel {
   readonly property bool hasOwnLocation: tidesLocationState.latitude !== null && tidesLocationState.longitude !== null
   readonly property var configuredLocationState: hasOwnLocation ? tidesLocationState : weatherLocationState
   readonly property bool hasCoordinates: configuredLocationState.latitude !== null && configuredLocationState.longitude !== null
-  readonly property string locationKey: hasCoordinates ? configuredLocationState.latitude + "," + configuredLocationState.longitude : ""
 
-  onLocationKeyChanged: {
-    marineRetries = 0
-    marineProc.running = false
+  // ---- Station: the bundled list's closest station to the configured
+  //      location. (A station picker replaces this in a later change.)
+  property var stations: []
+  readonly property var stationMatch: hasCoordinates
+    ? Model.nearestStation(stations, configuredLocationState.latitude, configuredLocationState.longitude)
+    : null
+  readonly property var station: stationMatch && stationMatch.km <= Model.MAX_STATION_KM ? stationMatch.station : null
+  readonly property string stationKey: station ? station.id : ""
+
+  onStationKeyChanged: {
+    tideReport = null
+    fetchFailed = false
+    fetchRetries = 0
+    resolveProc.running = false
+    fetchProc.running = false
     Qt.callLater(refresh)
+  }
+
+  property FileView stationsFile: FileView {
+    path: decodeURIComponent(String(Qt.resolvedUrl("stations.json")).replace(/^file:\/\//, ""))
+    printErrors: true
+    onLoaded: root.stations = Model.parseStations(text())
   }
 
   property FileView weatherLocationFile: FileView {
@@ -114,7 +132,11 @@ Panel {
   Timer {
     interval: 1500
     running: true
-    onTriggered: { weatherLocationFile.reload(); tidesLocationFile.reload() }
+    onTriggered: {
+      weatherLocationFile.reload()
+      tidesLocationFile.reload()
+      if (root.stations.length === 0) stationsFile.reload()
+    }
   }
 
   // ---- Click-to-edit location (mirrors the weather panel's editor).
@@ -222,11 +244,23 @@ Panel {
   }
 
   // ---- Derived tide state.
-  readonly property var events: Model.tideEvents(marineReport)
+  readonly property var events: Model.tideEvents(tideReport)
   readonly property var upcoming: Model.upcomingEvents(events, now, 4)
   readonly property var nextEvent: upcoming.length > 0 ? upcoming[0] : null
   readonly property var dayTides: Model.dayTides(events, now)
-  readonly property var currentHeight: Model.heightAt(marineReport, now)
+  readonly property var currentHeight: Model.heightAt(tideReport, now)
+
+  // One line under the header for anything that explains missing data.
+  readonly property string statusText: {
+    if (!hasCoordinates) return "Click the location to set one"
+    if (stations.length === 0) return "Loading stations…"
+    if (!station) return "No Queensland tide station within " + Model.MAX_STATION_KM + " km of "
+      + (configuredLocationState.name || "this location")
+    if (tideReport && tideReport.missingYears.length > 0)
+      return "MSQ hasn't published " + tideReport.missingYears.join(", ") + " predictions for " + station.name + " yet"
+    if (!nextEvent) return fetchFailed ? "Couldn't reach data.qld.gov.au" : "Fetching tides…"
+    return ""
+  }
 
   readonly property string waveIcon: "󰞍" // nf-md-waves
   readonly property string label: nextEvent ? waveIcon : ""
@@ -237,59 +271,101 @@ Panel {
   readonly property var cursorTime: scrubTime || now
   readonly property bool scrubbing: scrubTime !== null
 
-  function refresh() {
-    if (!hasCoordinates) return
-    marineRetries = 0
-    startFetch()
+  // ---- Fetching, in two curl runs (each with several URLs, responses split
+  //      on Model.RESPONSE_SEPARATOR):
+  //   1. resolve: package_show for the station's datasets → resource id per
+  //      year. Done every refresh, so a newly published year is picked up
+  //      without regenerating stations.json.
+  //   2. fetch: datastore_search for the AEST days the panel needs.
+  function curlCommand(urls) {
+    return ["curl", "-fsS", "--max-time", "15", "-w", Model.RESPONSE_SEPARATOR].concat(urls)
   }
 
-  function startFetch() {
-    if (marineProc.running || !hasCoordinates) return
-    var url = "https://marine-api.open-meteo.com/v1/marine"
-      + "?latitude=" + encodeURIComponent(String(configuredLocationState.latitude))
-      + "&longitude=" + encodeURIComponent(String(configuredLocationState.longitude))
-      + "&hourly=sea_level_height_msl"
-      + "&forecast_days=3"
-      + "&timezone=auto"
-    marineProc.command = ["curl", "-fsS", "--max-time", "10", url]
-    marineProc.running = true
+  function refresh() {
+    if (!station) return
+    fetchRetries = 0
+    startResolve()
+  }
+
+  property var resolveUrls: []
+  property var fetchRequests: []
+  property var fetchMissingYears: []
+
+  function startResolve() {
+    if (resolveProc.running || fetchProc.running || !station) return
+    var urls = [Model.packageShowUrl(station.highLowDataset)]
+    if (station.intervalDataset) urls.push(Model.packageShowUrl(station.intervalDataset))
+    resolveUrls = urls
+    resolveProc.command = curlCommand(urls)
+    resolveProc.running = true
+  }
+
+  function onResolved(text) {
+    var parts = Model.splitResponses(text, resolveUrls.length)
+    var highLowYears = parts ? Model.yearResources(parts[0]) : null
+    var intervalYears = parts && parts.length > 1 ? Model.yearResources(parts[1]) : null
+    if (!highLowYears) {
+      scheduleRetry()
+      return
+    }
+    var plan = Model.fetchPlan(highLowYears, intervalYears, new Date())
+    if (plan.requests.length === 0) {
+      // Nothing published for any needed day: report it rather than retry.
+      tideReport = Model.buildReport([], [], plan.missingYears)
+      fetchFailed = false
+      return
+    }
+    fetchRequests = plan.requests
+    fetchMissingYears = plan.missingYears
+    fetchProc.command = curlCommand(plan.requests.map(function(r) { return r.url }))
+    fetchProc.running = true
+  }
+
+  function onFetched(text) {
+    var parts = Model.splitResponses(text, fetchRequests.length)
+    var report = parts ? Model.buildReport(parts, fetchRequests, fetchMissingYears) : null
+    if (!report) {
+      scheduleRetry()
+      return
+    }
+    tideReport = report
+    fetchFailed = false
+    fetchRetries = 0
   }
 
   function scheduleRetry() {
-    if (marineRetries >= 3) return
-    marineRetries++
+    if (fetchRetries >= 3) {
+      fetchFailed = true
+      return
+    }
+    fetchRetries++
     retryTimer.restart()
   }
 
   Timer {
     id: retryTimer
     interval: 2500
-    onTriggered: root.startFetch()
+    onTriggered: root.startResolve()
   }
 
   Process {
-    id: marineProc
+    id: resolveProc
     stdout: StdioCollector {
       waitForEnd: true
-      onStreamFinished: {
-        var raw = String(text || "").trim()
-        if (!raw) {
-          root.scheduleRetry()
-          return
-        }
-        try {
-          var parsed = JSON.parse(raw)
-          if (!parsed.hourly) throw new Error("no hourly data")
-          root.marineReport = parsed
-          root.marineRetries = 0
-        } catch (e) {
-          root.scheduleRetry()
-        }
-      }
+      onStreamFinished: root.onResolved(text)
     }
   }
 
-  // Predictions are stable; refetch occasionally to keep 3 days of horizon.
+  Process {
+    id: fetchProc
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: root.onFetched(text)
+    }
+  }
+
+  // Predictions are stable; refetch occasionally so the needed days roll
+  // forward past midnight.
   Timer {
     interval: 3 * 60 * 60 * 1000
     running: true
@@ -351,9 +427,13 @@ Panel {
 
               Text {
                 id: locationLabel
-                text: root.configuredLocationState.name !== ""
-                  ? root.configuredLocationState.name.toUpperCase()
-                  : (root.hasCoordinates ? "" : "SET LOCATION")
+                // The station the tides are for; the configured place if no
+                // station is in range.
+                text: root.station
+                  ? root.station.name.toUpperCase()
+                  : root.configuredLocationState.name !== ""
+                    ? root.configuredLocationState.name.toUpperCase()
+                    : (root.hasCoordinates ? "" : "SET LOCATION")
                 color: locationHover.hovered ? root.bar.foreground : Qt.darker(root.bar.foreground, 1.4)
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -556,9 +636,9 @@ Panel {
         }
 
         Text {
-          visible: !root.nextEvent
+          visible: text !== ""
           anchors.horizontalCenter: parent.horizontalCenter
-          text: root.hasCoordinates ? "Fetching tides…" : "Click the location to set one"
+          text: root.statusText
           color: Qt.darker(root.bar.foreground, 1.5)
           font.family: root.bar.fontFamily
           font.pixelSize: Style.font.bodySmall
@@ -568,7 +648,7 @@ Panel {
         // ---- Tide curve: rolling 24h window (6h back, 18h ahead) with
         //      6-hour grid, high/low markers, and a scrubbable cursor.
         Item {
-          visible: !!root.marineReport && !!root.nextEvent
+          visible: !!root.tideReport && !!root.nextEvent
           width: parent.width
           height: Style.space(136)
 
@@ -605,7 +685,7 @@ Panel {
 
             Connections {
               target: root
-              function onMarineReportChanged() { tideCurve.requestPaint() }
+              function onTideReportChanged() { tideCurve.requestPaint() }
               function onNowChanged() { tideCurve.requestPaint() }
               function onScrubTimeChanged() { tideCurve.requestPaint() }
             }
@@ -622,7 +702,7 @@ Panel {
             onPaint: {
               var ctx = getContext("2d")
               ctx.reset()
-              if (!root.marineReport) return
+              if (!root.tideReport) return
 
               var w = width
               var h = height
@@ -639,7 +719,7 @@ Panel {
               var minH = Infinity
               var maxH = -Infinity
               for (var t = startMs; t <= endMs; t += 10 * 60 * 1000) {
-                var v = Model.smoothHeightAt(root.marineReport, t)
+                var v = Model.smoothHeightAt(root.tideReport, t)
                 if (v === null) continue
                 pts.push({ t: t, v: v })
                 if (v < minH) minH = v
@@ -680,7 +760,7 @@ Panel {
               // Cursor position (now, or wherever the pointer is scrubbing).
               var cursorMs = root.cursorTime.getTime()
               var cx = x(cursorMs)
-              var cv = Model.smoothHeightAt(root.marineReport, cursorMs)
+              var cv = Model.smoothHeightAt(root.tideReport, cursorMs)
 
               // High/low markers (dots only — times live in the row below,
               // and the scrub cursor reads any point off the line).
@@ -701,7 +781,7 @@ Panel {
               // drawn, so the present stays findable while scrubbing (dimmed
               // a little then, so the cursor leads).
               var nx = x(root.now.getTime())
-              var nv = Model.smoothHeightAt(root.marineReport, root.now.getTime())
+              var nv = Model.smoothHeightAt(root.tideReport, root.now.getTime())
               ctx.globalAlpha = root.scrubbing ? 0.3 : 0.5
               ctx.strokeStyle = fgc
               ctx.lineWidth = 1.5
