@@ -1,1 +1,53 @@
+# Backups and editor leftovers
 *.bak
+*.orig
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# OS files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Secrets and local environment (the plugin needs no credentials; keep it that way)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+
+# Python (tools/build-stations.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (only used for ad-hoc local testing of Model.js)
+node_modules/
+npm-debug.log*
+
+# Qt/QML compiled caches
+*.qmlc
+*.jsc
+.qmlcache/
+
+# Logs and scratch output
+*.log
+*.tmp
+
+# Local Claude Code settings (shared settings in .claude/settings.json may be committed)
+.claude/settings.local.json
