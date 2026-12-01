@@ -62,10 +62,17 @@ Panel {
   }
 
   function setCenterHoverRevealSuppressed(value) {
-    if (root.bar && typeof root.bar.setCenterHoverRevealSuppressed === "function")
-      root.bar.setCenterHoverRevealSuppressed(value)
-    else if (root.bar && "centerHoverRevealSuppressed" in root.bar)
-      root.bar.centerHoverRevealSuppressed = value
+    var bar = root.bar
+    if (!bar) return
+    // The third-party bar facade exposes this name as the setter of a
+    // read-only property, and calling it throws. Open and close must still
+    // finish.
+    try {
+      if (typeof bar.setCenterHoverRevealSuppressed === "function")
+        bar.setCenterHoverRevealSuppressed(value)
+      else if ("centerHoverRevealSuppressed" in bar)
+        bar.centerHoverRevealSuppressed = value
+    } catch (e) {}
   }
 
   // Tide report built from the CKAN datastore (see Model.buildReport). Kept on
