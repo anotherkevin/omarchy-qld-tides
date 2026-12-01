@@ -18,6 +18,12 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
+  // Every label. Text defaults to AutoText, which can load a URL from a
+  // place name or a search string.
+  component PlainText: Text {
+    textFormat: Text.PlainText
+  }
+
   function open() {
     openedFromHotkey = false
     setCenterHoverRevealSuppressed(false)
@@ -76,20 +82,105 @@ Panel {
     onTriggered: root.now = new Date()
   }
 
-  // ---- Station selection. qldtides.json pins a station picked in the panel;
-  //      without it the panel follows the weather widget's location (owned
-  //      by omarchy-weather-location) and shows the nearest station, so out
-  //      of the box the two agree.
+  // ---- Station selection. qldtides.json pins a station picked in the panel.
+  //      Otherwise the panel follows the weather widget: weather.json when it
+  //      names a place, and geo.omarchy.org when the widget is on auto-detect.
   readonly property string tidesLocationPath: Quickshell.env("HOME") + "/.local/state/omarchy/settings/qldtides.json"
   property var weatherLocationState: ({ name: "", latitude: null, longitude: null })
+  // False until weather.json has been read, so a missing file is not confused
+  // with a file that has not loaded yet.
+  property bool weatherLocationKnown: false
+  // Last place geo.omarchy.org returned. Kept when a later lookup fails.
+  property var detectedWeatherState: ({ name: "", latitude: null, longitude: null })
+  property bool detectingWeather: false
+  readonly property bool weatherIsAuto: Model.isAutoLocation(weatherLocationState)
+  readonly property var followedWeatherState: Model.effectiveLocation(weatherLocationState, detectedWeatherState)
   property var tidesSelection: ({ stationId: "", name: "", latitude: null, longitude: null })
   property var stations: []
 
   readonly property var pinnedStation: tidesSelection.stationId !== "" ? Model.findStation(stations, tidesSelection.stationId) : null
   // The file may also hold a place (weather.json's shape) instead of a station.
   readonly property bool hasOwnPlace: tidesSelection.latitude !== null && tidesSelection.longitude !== null
-  readonly property var configuredLocationState: hasOwnPlace ? tidesSelection : weatherLocationState
+  readonly property var configuredLocationState: hasOwnPlace ? tidesSelection : followedWeatherState
   readonly property bool hasCoordinates: configuredLocationState.latitude !== null && configuredLocationState.longitude !== null
+
+  onWeatherIsAutoChanged: {
+    if (weatherIsAuto) detectWeatherLocation()
+    else weatherDetectRetry.stop()
+  }
+
+  // Attempts so far in this cycle. A fresh detectWeatherLocation() starts
+  // again at zero; the retry timer does not.
+  property int weatherDetectRetries: 0
+  // Set when this attempt's body contained a place, so a later empty exit
+  // does not schedule another try.
+  property bool weatherDetectGotPlace: false
+
+  // The weather widget asks geo.omarchy.org whenever it has no saved place,
+  // and again on its refresh. Same request, same timeout, same parser.
+  // A failure retries after 2s, 5s, and 10s, then waits for the next refresh,
+  // so a shell that starts before the network does still finds a place.
+  function detectWeatherLocation() {
+    weatherDetectRetries = 0
+    weatherDetectRetry.stop()
+    startWeatherDetect()
+  }
+
+  function startWeatherDetect() {
+    if (!weatherLocationKnown || !weatherIsAuto || weatherDetectProc.running) return
+    weatherDetectGotPlace = false
+    detectingWeather = true
+    weatherDetectProc.running = true
+  }
+
+  // scheduleIfEmpty is set from the process exit. The stream handler only
+  // reports the body, so a place that arrives after an empty exit still
+  // cancels the retry that exit scheduled.
+  function finishWeatherDetect(raw, scheduleIfEmpty) {
+    if (!weatherIsAuto) {
+      detectingWeather = false
+      weatherDetectRetry.stop()
+      return
+    }
+    var detected = Model.parseLocationFile(raw)
+    if (detected.latitude !== null && detected.longitude !== null) {
+      weatherDetectGotPlace = true
+      weatherDetectRetries = 0
+      detectingWeather = false
+      weatherDetectRetry.stop()
+      var current = detectedWeatherState
+      if (current && current.name === detected.name
+          && current.latitude === detected.latitude
+          && current.longitude === detected.longitude) return
+      detectedWeatherState = detected
+      return
+    }
+    if (!scheduleIfEmpty || weatherDetectGotPlace || weatherDetectRetry.running) return
+    var delays = [2000, 5000, 10000]
+    if (weatherDetectRetries >= delays.length) {
+      detectingWeather = false
+      return
+    }
+    weatherDetectRetry.interval = delays[weatherDetectRetries]
+    weatherDetectRetries++
+    weatherDetectRetry.restart()
+  }
+
+  Process {
+    id: weatherDetectProc
+    command: ["curl", "-fsS", "--max-time", "4", "https://geo.omarchy.org/"]
+    stdout: StdioCollector {
+      id: weatherDetectOut
+      waitForEnd: true
+      onStreamFinished: root.finishWeatherDetect(text, false)
+    }
+    onExited: root.finishWeatherDetect(weatherDetectOut.text, true)
+  }
+
+  Timer {
+    id: weatherDetectRetry
+    onTriggered: root.startWeatherDetect()
+  }
   readonly property var stationMatch: hasCoordinates
     ? Model.nearestStation(stations, configuredLocationState.latitude, configuredLocationState.longitude)
     : null
@@ -117,8 +208,16 @@ Panel {
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
-    onLoaded: root.weatherLocationState = Model.parseLocationFile(text())
-    onLoadFailed: root.weatherLocationState = Model.parseLocationFile("")
+    onLoaded: {
+      root.weatherLocationState = Model.parseLocationFile(text())
+      root.weatherLocationKnown = true
+      if (root.weatherIsAuto) root.detectWeatherLocation()
+    }
+    onLoadFailed: {
+      root.weatherLocationState = Model.parseLocationFile("")
+      root.weatherLocationKnown = true
+      root.detectWeatherLocation()
+    }
   }
 
   property FileView tidesLocationFile: FileView {
@@ -175,7 +274,7 @@ Panel {
   function updateSuggestions() {
     if (!editingLocation || savingLocation) return
     var query = locationField.text.trim()
-    var rows = Model.searchStations(stations, query, weatherLocationState, suggestionLimit)
+    var rows = Model.searchStations(stations, query, followedWeatherState, suggestionLimit)
     locationSuggestions = rows
     suggestionIndex = 0
     pickerHint = ""
@@ -276,6 +375,7 @@ Panel {
   // One line under the header for anything that explains missing data.
   readonly property string statusText: {
     if (stations.length === 0) return "Loading stations…"
+    if (!station && detectingWeather && !hasCoordinates) return "Finding location…"
     if (!station && !hasCoordinates) return "Click PICK STATION to choose a tide station"
     if (!station) return "No Queensland tide station within " + Model.MAX_STATION_KM + " km of "
       + (configuredLocationState.name || "this location") + "; click to pick one"
@@ -286,7 +386,8 @@ Panel {
   }
 
   readonly property string waveIcon: "󰞍" // nf-md-waves
-  readonly property string label: nextEvent ? waveIcon : ""
+  // Kept visible with no place and no tide, so the panel can show why.
+  readonly property string label: waveIcon
 
   // ---- Scrubbing: hovering/dragging over the curve moves the cursor along
   //      it. null = follow "now".
@@ -394,7 +495,10 @@ Panel {
     running: true
     repeat: true
     triggeredOnStart: true
-    onTriggered: root.refresh()
+    onTriggered: {
+      if (root.weatherIsAuto) root.detectWeatherLocation()
+      root.refresh()
+    }
   }
 
   KeyboardPanel {
@@ -434,7 +538,7 @@ Panel {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Style.space(10)
 
-            Text {
+            PlainText {
               anchors.verticalCenter: parent.verticalCenter
               text: root.waveIcon
               color: root.bar.foreground
@@ -448,7 +552,7 @@ Panel {
               width: locationLabel.implicitWidth
               height: locationLabel.implicitHeight
 
-              Text {
+              PlainText {
                 id: locationLabel
                 // The station the tides are for; the configured place if no
                 // station is in range.
@@ -513,7 +617,7 @@ Panel {
                 radius: Math.min(4, Style.cornerRadius)
                 color: !root.savingLocation && clearLocationArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
 
-                Text {
+                PlainText {
                   anchors.centerIn: parent
                   text: root.savingLocation ? "󰦖" : "✕"
                   font.family: root.bar.fontFamily
@@ -555,14 +659,14 @@ Panel {
 
               Column {
                 spacing: Style.space(5)
-                Text {
+                PlainText {
                   text: "NOW"
                   color: Qt.darker(root.bar.foreground, 1.5)
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.bodySmall
                   font.letterSpacing: 1
                 }
-                Text {
+                PlainText {
                   text: Model.formatHeight(root.currentHeight)
                   color: root.bar.foreground
                   font.family: root.bar.fontFamily
@@ -572,14 +676,14 @@ Panel {
 
               Column {
                 spacing: Style.space(5)
-                Text {
+                PlainText {
                   text: "TIDE"
                   color: Qt.darker(root.bar.foreground, 1.5)
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.bodySmall
                   font.letterSpacing: 1
                 }
-                Text {
+                PlainText {
                   text: root.nextEvent ? (root.nextEvent.high ? "Rising" : "Falling") : ""
                   color: root.bar.foreground
                   font.family: root.bar.fontFamily
@@ -589,14 +693,14 @@ Panel {
 
               Column {
                 spacing: Style.space(5)
-                Text {
+                PlainText {
                   text: "RANGE"
                   color: Qt.darker(root.bar.foreground, 1.5)
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.bodySmall
                   font.letterSpacing: 1
                 }
-                Text {
+                PlainText {
                   text: Model.todayRange(root.events, root.now)
                   color: root.bar.foreground
                   font.family: root.bar.fontFamily
@@ -614,7 +718,7 @@ Panel {
           width: parent.width
           spacing: 0
 
-          Text {
+          PlainText {
             visible: root.pickerHint !== ""
             leftPadding: Style.space(16)
             topPadding: Style.space(6)
@@ -644,13 +748,13 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Style.space(8)
 
-                Text {
+                PlainText {
                   text: modelData.name
                   color: index === root.suggestionIndex ? Style.hoverStateColor(root.bar.foreground, Color.accent) : root.bar.foreground
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.body
                 }
-                Text {
+                PlainText {
                   visible: text !== ""
                   text: modelData.description
                   color: Qt.darker(root.bar.foreground, 1.5)
@@ -671,7 +775,7 @@ Panel {
           }
         }
 
-        Text {
+        PlainText {
           visible: text !== ""
           anchors.horizontalCenter: parent.horizontalCenter
           text: root.statusText
@@ -912,7 +1016,7 @@ Panel {
                   anchors.left: parent.left
                   spacing: Style.space(8)
 
-                  Text {
+                  PlainText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.high ? "▲" : "▼"
                     color: root.bar.foreground
@@ -924,7 +1028,7 @@ Panel {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Style.space(2)
 
-                    Text {
+                    PlainText {
                       text: (modelData.high ? "HIGH" : "LOW") + (root.dayTides.label === "TOMORROW" ? " · TMRW" : "")
                       color: Qt.darker(root.bar.foreground, 1.4)
                       font.family: root.bar.fontFamily
@@ -935,13 +1039,13 @@ Panel {
                     Row {
                       spacing: Style.space(5)
 
-                      Text {
+                      PlainText {
                         text: Model.formatTime(modelData.time)
                         color: modelData.time.getTime() < root.now.getTime() ? Qt.darker(root.bar.foreground, 1.5) : root.bar.foreground
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.body
                       }
-                      Text {
+                      PlainText {
                         text: Model.formatHeight(modelData.height)
                         color: Qt.darker(root.bar.foreground, 1.5)
                         font.family: root.bar.fontFamily
@@ -956,7 +1060,7 @@ Panel {
         }
 
         // ---- Attribution required by the data's CC BY 4.0 licence.
-        Text {
+        PlainText {
           visible: !!root.tideReport
           anchors.right: parent.right
           anchors.rightMargin: Style.space(20)

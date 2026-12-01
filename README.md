@@ -45,9 +45,12 @@ omarchy bar move io.github.kevinl-jumbo.qldtides --section right
 Tides come from Maritime Safety Queensland's tide stations: 75 of them along
 the Queensland coast, from the Gold Coast to the Torres Strait and the Gulf.
 
-By default the panel follows the location set in the Omarchy weather widget and
-shows the nearest station, so out of the box the two agree. If there is no
-station within 150 km of that location, the panel says so.
+By default the panel follows the Omarchy weather widget and shows the nearest
+station, so out of the box the two agree. A place saved with
+`omarchy-weather-location` is read from that widget's `weather.json`. When the
+widget has no saved place, both ask [geo.omarchy.org](https://geo.omarchy.org/)
+where this network is. If there is no station within 150 km of that location,
+the panel says so.
 
 To pick a station yourself, click the station name in the panel:
 
@@ -110,9 +113,10 @@ well above or below them. Don't use this widget for navigation.
 ## Privacy
 
 Network requests go to data.qld.gov.au, for the selected station's tide
-predictions. When a station search matches no station name, what you typed is
-sent to Open-Meteo's geocoding API to look it up as a town. Nothing else leaves
-your machine.
+predictions. When the weather widget has no saved place, the panel asks
+geo.omarchy.org for the same location that widget uses. When a station search
+matches no station name, what you typed is sent to Open-Meteo's geocoding API
+to look it up as a town. Nothing else leaves your machine.
 
 ## Maintaining the station list
 

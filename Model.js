@@ -20,7 +20,9 @@ var MAX_STATION_KM = 150
 var RESPONSE_SEPARATOR = "\u001e"
 
 // weather.json holds {"name": ..., "latitude": ..., "longitude": ...} —
-// same file and format the omarchy weather widget reads.
+// same file and format the omarchy weather widget reads. A missing file, or
+// one with no name and no coordinates, means the weather widget is on
+// auto-detect (see isAutoLocation).
 function parseLocationFile(raw) {
   var unset = { name: "", latitude: null, longitude: null }
   try {
@@ -38,6 +40,20 @@ function parseLocationFile(raw) {
   } catch (e) {
     return unset
   }
+}
+
+// Same rule as the weather widget: no name and no latitude means the place
+// comes from geo.omarchy.org rather than from weather.json.
+function isAutoLocation(state) {
+  var s = state || {}
+  return String(s.name || "") === "" && (s.latitude === null || s.latitude === undefined)
+}
+
+// The place the weather widget is showing. geo.omarchy.org answers in
+// weather.json's shape, so both sides come from parseLocationFile. A failed
+// lookup leaves `detected` empty and the caller keeps the last one.
+function effectiveLocation(configured, detected) {
+  return isAutoLocation(configured) && detected ? detected : configured
 }
 
 // ---- Stations
