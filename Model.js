@@ -75,6 +75,98 @@ function nearestStation(stations, latitude, longitude) {
   return best
 }
 
+function findStation(stations, id) {
+  for (var i = 0; i < stations.length; i++) if (stations[i].id === id) return stations[i]
+  return null
+}
+
+// tides.json: {"station": "<id>", "name": ...} for a picked station. Older
+// files hold a place ({"name", "latitude", "longitude"}), which still works:
+// the panel follows the nearest station to it.
+function parseTidesFile(raw) {
+  var place = parseLocationFile(raw)
+  var stationId = ""
+  try {
+    var data = JSON.parse(String(raw || ""))
+    if (data && typeof data.station === "string") stationId = data.station
+  } catch (e) {}
+  return { stationId: stationId, name: place.name, latitude: place.latitude, longitude: place.longitude }
+}
+
+function stationFileContents(station) {
+  return JSON.stringify({ station: station.id, name: station.name }, null, 2) + "\n"
+}
+
+// ---- Station picker suggestions
+//
+// Rows: { kind: "station" | "auto", station, name, description }.
+
+// Lower-case letters, digits and single spaces, so "kgari" finds "K'gari"
+// and "erub" finds "Darnley Island (Erub)".
+function searchKey(text) {
+  return String(text || "").toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/^\s+|\s+$/g, "")
+}
+
+function distanceText(km) {
+  return km < 10 ? km.toFixed(1) + " km" : Math.round(km) + " km"
+}
+
+function hasOrigin(origin) {
+  return !!origin && origin.latitude !== null && origin.longitude !== null
+}
+
+function stationRow(station, origin) {
+  var description = ""
+  if (hasOrigin(origin))
+    description = distanceText(distanceKm(origin.latitude, origin.longitude, station.latitude, station.longitude))
+      + (origin.name ? " from " + origin.name : "")
+  return { kind: "station", station: station, name: station.name, description: description }
+}
+
+// Closest stations to a place (within MAX_STATION_KM), nearest first.
+function stationsNear(stations, origin, limit) {
+  if (!hasOrigin(origin)) return []
+  var ranked = []
+  for (var i = 0; i < stations.length; i++) {
+    var km = distanceKm(origin.latitude, origin.longitude, stations[i].latitude, stations[i].longitude)
+    if (km <= MAX_STATION_KM) ranked.push({ station: stations[i], km: km })
+  }
+  ranked.sort(function(a, b) { return a.km - b.km })
+  return ranked.slice(0, limit).map(function(r) { return stationRow(r.station, origin) })
+}
+
+// Suggestions for the picker. Empty query: an "Automatic" row (follow the
+// weather location) and the stations nearest to it. Otherwise stations whose
+// name matches: whole-name prefix, then word prefix, then anywhere; ties go
+// to the nearer station, or alphabetical without a weather location.
+function searchStations(stations, query, origin, limit) {
+  var q = searchKey(query)
+  if (q === "") {
+    var rows = []
+    var nearest = hasOrigin(origin) ? nearestStation(stations, origin.latitude, origin.longitude) : null
+    if (nearest && nearest.km <= MAX_STATION_KM)
+      rows.push({ kind: "auto", station: nearest.station, name: "Automatic",
+        description: "nearest to " + (origin.name || "weather location") + ": " + nearest.station.name })
+    return rows.concat(stationsNear(stations, origin, limit - rows.length))
+  }
+
+  var matches = []
+  for (var i = 0; i < stations.length; i++) {
+    var key = searchKey(stations[i].name)
+    var rank = key.indexOf(q) === 0 ? 0 : (" " + key).indexOf(" " + q) >= 0 ? 1 : key.indexOf(q) >= 0 ? 2 : -1
+    if (rank < 0) continue
+    var km = hasOrigin(origin) ? distanceKm(origin.latitude, origin.longitude, stations[i].latitude, stations[i].longitude) : 0
+    matches.push({ station: stations[i], rank: rank, km: km })
+  }
+  matches.sort(function(a, b) {
+    return a.rank - b.rank || a.km - b.km || (a.station.name < b.station.name ? -1 : 1)
+  })
+  return matches.slice(0, limit).map(function(m) { return stationRow(m.station, origin) })
+}
+
 // ---- CKAN requests
 
 function packageShowUrl(datasetName) {
@@ -297,9 +389,20 @@ function untilText(from, to) {
   return h + "h " + pad2(m) + "m"
 }
 
-// Open-Meteo geocoding response → suggestion rows for the location picker
-// (same shape the weather panel uses). The picked place's coordinates select
-// the nearest tide station; the picker becomes a station picker later.
+// Open-Meteo geocoding URL for a town the station picker didn't match by name.
+function geocodeUrl(query) {
+  return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query)
+    + "&count=5&language=en&format=json&countryCode=AU"
+}
+
+// The place to search near: the first Queensland result, else the first.
+function bestPlace(raw) {
+  var places = parseGeocodingResults(raw)
+  for (var i = 0; i < places.length; i++) if (/Queensland/.test(places[i].description)) return places[i]
+  return places.length > 0 ? places[0] : null
+}
+
+// Open-Meteo geocoding response → [{name, description, latitude, longitude}].
 function parseGeocodingResults(raw) {
   try {
     var data = JSON.parse(String(raw || "{}"))
@@ -322,11 +425,6 @@ function parseGeocodingResults(raw) {
   } catch (e) {
     return []
   }
-}
-
-// Serialized location file, matching weather.json's shape.
-function locationFileContents(name, latitude, longitude) {
-  return JSON.stringify({ name: name, latitude: latitude, longitude: longitude }, null, 2) + "\n"
 }
 
 // Tides for the day the panel is showing, chronological. That is today's

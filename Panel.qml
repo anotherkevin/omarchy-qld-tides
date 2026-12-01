@@ -76,24 +76,25 @@ Panel {
     onTriggered: root.now = new Date()
   }
 
-  // ---- Location. The tides panel has its own state file; when it is unset
-  //      it follows the weather widget's location (owned by
-  //      omarchy-weather-location), so out of the box the two agree.
+  // ---- Station selection. tides.json pins a station picked in the panel;
+  //      without it the panel follows the weather widget's location (owned
+  //      by omarchy-weather-location) and shows the nearest station, so out
+  //      of the box the two agree.
   readonly property string tidesLocationPath: Quickshell.env("HOME") + "/.local/state/omarchy/settings/tides.json"
   property var weatherLocationState: ({ name: "", latitude: null, longitude: null })
-  property var tidesLocationState: ({ name: "", latitude: null, longitude: null })
-
-  readonly property bool hasOwnLocation: tidesLocationState.latitude !== null && tidesLocationState.longitude !== null
-  readonly property var configuredLocationState: hasOwnLocation ? tidesLocationState : weatherLocationState
-  readonly property bool hasCoordinates: configuredLocationState.latitude !== null && configuredLocationState.longitude !== null
-
-  // ---- Station: the bundled list's closest station to the configured
-  //      location. (A station picker replaces this in a later change.)
+  property var tidesSelection: ({ stationId: "", name: "", latitude: null, longitude: null })
   property var stations: []
+
+  readonly property var pinnedStation: tidesSelection.stationId !== "" ? Model.findStation(stations, tidesSelection.stationId) : null
+  // Older tides.json files hold a place rather than a station.
+  readonly property bool hasOwnPlace: tidesSelection.latitude !== null && tidesSelection.longitude !== null
+  readonly property var configuredLocationState: hasOwnPlace ? tidesSelection : weatherLocationState
+  readonly property bool hasCoordinates: configuredLocationState.latitude !== null && configuredLocationState.longitude !== null
   readonly property var stationMatch: hasCoordinates
     ? Model.nearestStation(stations, configuredLocationState.latitude, configuredLocationState.longitude)
     : null
-  readonly property var station: stationMatch && stationMatch.km <= Model.MAX_STATION_KM ? stationMatch.station : null
+  readonly property var station: pinnedStation
+    || (stationMatch && stationMatch.km <= Model.MAX_STATION_KM ? stationMatch.station : null)
   readonly property string stationKey: station ? station.id : ""
 
   onStationKeyChanged: {
@@ -125,8 +126,8 @@ Panel {
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
-    onLoaded: root.tidesLocationState = Model.parseLocationFile(text())
-    onLoadFailed: root.tidesLocationState = Model.parseLocationFile("")
+    onLoaded: root.tidesSelection = Model.parseTidesFile(text())
+    onLoadFailed: root.tidesSelection = Model.parseTidesFile("")
   }
 
   Timer {
@@ -139,22 +140,25 @@ Panel {
     }
   }
 
-  // ---- Click-to-edit location (mirrors the weather panel's editor).
+  // ---- Station picker (click the station name). Typing filters the bundled
+  //      station list locally; if no station name matches, the query is
+  //      looked up as a town and the stations nearest to it are offered.
+  readonly property int suggestionLimit: 6
   property bool editingLocation: false
   property bool savingLocation: false
   property var locationSuggestions: []
   property int suggestionIndex: 0
+  property string pickerHint: ""
   property string geocodePendingQuery: ""
   property string geocodeActiveQuery: ""
 
   function startEditingLocation() {
     editingLocation = true
     savingLocation = false
-    locationSuggestions = []
     suggestionIndex = 0
     Qt.callLater(function() {
-      locationField.text = root.configuredLocationState.name
-      locationField.selectAll()
+      locationField.text = ""
+      root.updateSuggestions()
       locationField.forceActiveFocus()
     })
   }
@@ -163,16 +167,28 @@ Panel {
     editingLocation = false
     savingLocation = false
     locationSuggestions = []
+    pickerHint = ""
     geocodeDebounce.stop()
     Qt.callLater(function() { if (keyCatcher) keyCatcher.forceActiveFocus() })
   }
 
-  function commitLocation() {
-    var text = locationField.text.trim()
-    if (text === "") {
-      clearLocation()
-      return
+  function updateSuggestions() {
+    if (!editingLocation || savingLocation) return
+    var query = locationField.text.trim()
+    var rows = Model.searchStations(stations, query, weatherLocationState, suggestionLimit)
+    locationSuggestions = rows
+    suggestionIndex = 0
+    pickerHint = ""
+    geocodeDebounce.stop()
+    if (rows.length === 0 && Model.searchKey(query).length >= 3) {
+      pickerHint = "Looking up “" + query + "”…"
+      geocodeDebounce.restart()
+    } else if (rows.length === 0 && query !== "") {
+      pickerHint = "No matching station"
     }
+  }
+
+  function commitLocation() {
     var choices = locationSuggestions || []
     var index = Math.max(0, Math.min(suggestionIndex, choices.length - 1))
     if (choices[index]) pickSuggestion(choices[index])
@@ -180,22 +196,23 @@ Panel {
 
   function pickSuggestion(suggestion) {
     if (!suggestion) return
+    if (suggestion.kind === "auto") {
+      clearLocation()
+      return
+    }
     savingLocation = true
-    persistLocation(suggestion.name, suggestion.latitude, suggestion.longitude)
+    locationSaveProc.command = ["bash", "-c",
+      "mkdir -p \"$(dirname \"$1\")\" && printf '%s' \"$2\" > \"$1\"", "_",
+      root.tidesLocationPath, Model.stationFileContents(suggestion.station)]
+    locationSaveProc.running = true
   }
 
-  // Empty commit or ✕ returns to following the weather location.
+  // "Automatic" or ✕: forget the picked station and follow the weather
+  // location again.
   function clearLocation() {
     locationSaveProc.command = ["rm", "-f", root.tidesLocationPath]
     locationSaveProc.running = true
     cancelEditingLocation()
-  }
-
-  function persistLocation(name, latitude, longitude) {
-    locationSaveProc.command = ["bash", "-c",
-      "mkdir -p \"$(dirname \"$1\")\" && printf '%s' \"$2\" > \"$1\"", "_",
-      root.tidesLocationPath, Model.locationFileContents(name, latitude, longitude)]
-    locationSaveProc.running = true
   }
 
   Process {
@@ -206,22 +223,17 @@ Panel {
     }
   }
 
-  // Debounced geocoding. Only one curl runs at a time; if the query moved on
-  // while a fetch was in flight, the latest query is fetched right after.
+  // Town lookup for queries that match no station name. Only one curl runs at
+  // a time; if the query moved on while a fetch was in flight, the latest
+  // query is fetched right after.
   function requestGeocode() {
-    var query = locationField.text.trim()
-    if (query.length < 2) {
-      locationSuggestions = []
-      return
-    }
-    geocodePendingQuery = query
+    geocodePendingQuery = locationField.text.trim()
     if (!geocodeProc.running) startGeocode()
   }
 
   function startGeocode() {
     geocodeActiveQuery = geocodePendingQuery
-    geocodeProc.command = ["curl", "-fsS", "--max-time", "5",
-      "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(geocodeActiveQuery) + "&count=5&language=en&format=json"]
+    geocodeProc.command = ["curl", "-fsS", "--max-time", "5", Model.geocodeUrl(geocodeActiveQuery)]
     geocodeProc.running = true
   }
 
@@ -230,16 +242,27 @@ Panel {
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
-        root.locationSuggestions = root.editingLocation ? Model.parseGeocodingResults(text) : []
+        if (root.geocodePendingQuery !== root.geocodeActiveQuery) {
+          Qt.callLater(root.startGeocode)
+          return
+        }
+        // Ignore a late answer once the field matches stations by name again.
+        if (!root.editingLocation || locationField.text.trim() !== root.geocodeActiveQuery
+            || Model.searchStations(root.stations, root.geocodeActiveQuery, null, 1).length > 0) return
+        var place = Model.bestPlace(text)
+        var rows = place ? Model.stationsNear(root.stations, place, root.suggestionLimit) : []
+        root.locationSuggestions = rows
         root.suggestionIndex = 0
-        if (root.geocodePendingQuery !== root.geocodeActiveQuery) Qt.callLater(root.startGeocode)
+        root.pickerHint = rows.length > 0 ? ""
+          : place ? "No tide station within " + Model.MAX_STATION_KM + " km of " + place.name
+          : "No matching station or town"
       }
     }
   }
 
   Timer {
     id: geocodeDebounce
-    interval: 300
+    interval: 400
     onTriggered: root.requestGeocode()
   }
 
@@ -252,10 +275,10 @@ Panel {
 
   // One line under the header for anything that explains missing data.
   readonly property string statusText: {
-    if (!hasCoordinates) return "Click the location to set one"
     if (stations.length === 0) return "Loading stations…"
+    if (!station && !hasCoordinates) return "Click PICK STATION to choose a tide station"
     if (!station) return "No Queensland tide station within " + Model.MAX_STATION_KM + " km of "
-      + (configuredLocationState.name || "this location")
+      + (configuredLocationState.name || "this location") + "; click to pick one"
     if (tideReport && tideReport.missingYears.length > 0)
       return "MSQ hasn't published " + tideReport.missingYears.join(", ") + " predictions for " + station.name + " yet"
     if (!nextEvent) return fetchFailed ? "Couldn't reach data.qld.gov.au" : "Fetching tides…"
@@ -433,7 +456,7 @@ Panel {
                   ? root.station.name.toUpperCase()
                   : root.configuredLocationState.name !== ""
                     ? root.configuredLocationState.name.toUpperCase()
-                    : (root.hasCoordinates ? "" : "SET LOCATION")
+                    : (root.hasCoordinates ? "" : "PICK STATION")
                 color: locationHover.hovered ? root.bar.foreground : Qt.darker(root.bar.foreground, 1.4)
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -458,11 +481,11 @@ Panel {
                 id: locationField
                 width: Style.space(190)
                 enabled: !root.savingLocation
-                placeholderText: "Search town or beach"
+                placeholderText: "Search stations or towns"
                 foreground: root.bar.foreground
                 font.family: root.bar.fontFamily
 
-                onTextChanged: if (root.editingLocation && !root.savingLocation) geocodeDebounce.restart()
+                onTextChanged: root.updateSuggestions()
 
                 Keys.onPressed: function(event) {
                   if (event.key === Qt.Key_Escape) {
@@ -584,11 +607,24 @@ Panel {
           }
         }
 
-        // ---- Geocoding suggestions while the location is being edited.
+        // ---- Station suggestions while the picker is open.
         Column {
-          visible: root.editingLocation && !root.savingLocation && root.locationSuggestions.length > 0
+          visible: root.editingLocation && !root.savingLocation
+            && (root.locationSuggestions.length > 0 || root.pickerHint !== "")
           width: parent.width
           spacing: 0
+
+          Text {
+            visible: root.pickerHint !== ""
+            leftPadding: Style.space(16)
+            topPadding: Style.space(6)
+            bottomPadding: Style.space(6)
+            text: root.pickerHint
+            color: Qt.darker(root.bar.foreground, 1.5)
+            font.family: root.bar.fontFamily
+            font.pixelSize: Style.font.bodySmall
+            font.italic: true
+          }
 
           Repeater {
             model: root.locationSuggestions

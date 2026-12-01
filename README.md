@@ -31,16 +31,27 @@ The widget appears in the centre section of the bar. Move it wherever you like:
 omarchy bar move io.github.woogy7.tides --section right
 ```
 
-## Location
+## Station
 
-By default the panel follows the location set in the Omarchy weather widget, so
-out of the box the two agree.
+Tides come from Maritime Safety Queensland's tide stations: 75 of them along
+the Queensland coast, from the Gold Coast to the Torres Strait and the Gulf.
 
-To give the tides their own spot – a beach that isn't the town you check the
-weather for – click the location name in the panel and search for a place.
-Your choice is stored in `~/.local/state/omarchy/settings/tides.json`. Click
-the ✕ next to the search field (or commit an empty search) to go back to
-following the weather location.
+By default the panel follows the location set in the Omarchy weather widget and
+shows the nearest station, so out of the box the two agree. If there is no
+station within 150 km of that location, the panel says so.
+
+To pick a station yourself, click the station name in the panel:
+
+- With the search field empty you get **Automatic** (follow the weather
+  location) and the stations nearest to it.
+- Type to filter stations by name ("bris", "kgari", "erub" all work).
+- If nothing matches a station name, what you typed is looked up as a town and
+  the stations nearest to it are listed (e.g. "Airlie Beach" offers Shute
+  Harbour).
+
+Your choice is stored in `~/.local/state/omarchy/settings/tides.json`. Pick
+**Automatic** or click the ✕ next to the search field to go back to following
+the weather location.
 
 ## Remove
 
@@ -48,7 +59,7 @@ following the weather location.
 omarchy plugin remove io.github.woogy7.tides
 ```
 
-To also forget a saved tides location:
+To also forget a picked station:
 
 ```bash
 rm -f ~/.local/state/omarchy/settings/tides.json
@@ -56,15 +67,26 @@ rm -f ~/.local/state/omarchy/settings/tides.json
 
 ## Data and dependencies
 
-Tide predictions come from the free
-[Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api)
-(`sea_level_height_msl`), and place search uses the
-[Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api). No
-API key or account is needed. Data is fetched with `curl`, which Omarchy
-already ships; there are no other dependencies.
+Tide predictions are Maritime Safety Queensland's official predicted high and
+low tides and 10-minute predicted water levels, published on the Queensland
+Government open data portal ([data.qld.gov.au](https://www.data.qld.gov.au))
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are
+fetched from the portal's CKAN API. Heights are metres above Lowest Astronomical
+Tide (the datum used in Queensland tide tables), so they are always positive.
 
-Open-Meteo's tide model is a global prediction, good for planning a beach walk
-or a surf, but it is not an official tide table – don't use it for navigation.
+A few stations only publish high and low tides; for those the curve is drawn
+with a cosine between them, so it is an approximation.
+
+MSQ publishes each year's predictions separately, usually around New Year. If
+the new year isn't out yet, the panel says so.
+
+Town lookup in the station picker uses the
+[Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api). No
+API key or account is needed for either service. Data is fetched with `curl`,
+which Omarchy already ships; there are no other dependencies.
+
+These are predictions, not observations: weather can push actual sea levels
+well above or below them. Don't use this widget for navigation.
 
 ## Interactions
 
@@ -72,15 +94,16 @@ or a surf, but it is not an official tide table – don't use it for navigation.
 |------------------|---------------------------|
 | Bar icon, left   | Open / close the panel    |
 | Bar icon, middle | Refresh tide data         |
-| Location name    | Click to change location  |
+| Station name     | Click to pick a station   |
 | Tide curve       | Hover / drag to scrub     |
 | Esc              | Close the panel           |
 
 ## Privacy
 
-The only network requests are to Open-Meteo: the configured coordinates for
-tide data, and what you type in the location search for geocoding. Nothing
-else leaves your machine.
+Network requests go to data.qld.gov.au, for the selected station's tide
+predictions. When a station search matches no station name, what you typed is
+sent to Open-Meteo's geocoding API to look it up as a town. Nothing else leaves
+your machine.
 
 ## Maintaining the station list
 
