@@ -1,9 +1,18 @@
-# Tides for Omarchy
+# QLD Tides for Omarchy
 
-A tide widget for the [Omarchy](https://omarchy.org) shell bar, designed to sit
-next to the built-in weather widget and follow its look and feel.
+A tide widget for the [Omarchy](https://omarchy.org) shell bar showing Maritime
+Safety Queensland's tide predictions for 75 stations along the Queensland
+coast. It sits next to the built-in weather widget and follows its
+look and feel.
 
-![Tides panel](preview.png)
+Based on [Woogy7/omarchy-tides](https://github.com/Woogy7/omarchy-tides), which
+uses Open-Meteo's global tide model; this version swaps that for Queensland's
+published tide predictions.
+
+This is an independent project. It is not affiliated with or endorsed by
+Maritime Safety Queensland or the Queensland Government.
+
+![QLD Tides panel](preview.png)
 
 A wave icon lives in the bar. Click it for a panel showing:
 
@@ -22,13 +31,13 @@ your Omarchy theme.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/Woogy7/omarchy-tides.git --enable
+omarchy plugin add https://github.com/kevinl-jumbo/omarchy-qld-tides.git --enable
 ```
 
 The widget appears in the centre section of the bar. Move it wherever you like:
 
 ```bash
-omarchy bar move io.github.woogy7.tides --section right
+omarchy bar move io.github.kevinl-jumbo.qldtides --section right
 ```
 
 ## Station
@@ -49,20 +58,20 @@ To pick a station yourself, click the station name in the panel:
   the stations nearest to it are listed (e.g. "Airlie Beach" offers Shute
   Harbour).
 
-Your choice is stored in `~/.local/state/omarchy/settings/tides.json`. Pick
+Your choice is stored in `~/.local/state/omarchy/settings/qldtides.json`. Pick
 **Automatic** or click the ✕ next to the search field to go back to following
 the weather location.
 
 ## Remove
 
 ```bash
-omarchy plugin remove io.github.woogy7.tides
+omarchy plugin remove io.github.kevinl-jumbo.qldtides
 ```
 
 To also forget a picked station:
 
 ```bash
-rm -f ~/.local/state/omarchy/settings/tides.json
+rm -f ~/.local/state/omarchy/settings/qldtides.json
 ```
 
 ## Data and dependencies

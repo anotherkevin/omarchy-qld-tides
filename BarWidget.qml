@@ -4,7 +4,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "io.github.woogy7.tides"
+  moduleName: "io.github.kevinl-jumbo.qldtides"
 
   function injectPanel() {
     var target = panelLoader.item

@@ -7,8 +7,8 @@ import "Model.js" as Model
 
 Panel {
   id: root
-  moduleName: "io.github.woogy7.tides"
-  ipcTarget: "io.github.woogy7.tides"
+  moduleName: "io.github.kevinl-jumbo.qldtides"
+  ipcTarget: "io.github.kevinl-jumbo.qldtides"
 
   property var anchorItem: null
   property bool openedFromHotkey: false
@@ -76,17 +76,17 @@ Panel {
     onTriggered: root.now = new Date()
   }
 
-  // ---- Station selection. tides.json pins a station picked in the panel;
+  // ---- Station selection. qldtides.json pins a station picked in the panel;
   //      without it the panel follows the weather widget's location (owned
   //      by omarchy-weather-location) and shows the nearest station, so out
   //      of the box the two agree.
-  readonly property string tidesLocationPath: Quickshell.env("HOME") + "/.local/state/omarchy/settings/tides.json"
+  readonly property string tidesLocationPath: Quickshell.env("HOME") + "/.local/state/omarchy/settings/qldtides.json"
   property var weatherLocationState: ({ name: "", latitude: null, longitude: null })
   property var tidesSelection: ({ stationId: "", name: "", latitude: null, longitude: null })
   property var stations: []
 
   readonly property var pinnedStation: tidesSelection.stationId !== "" ? Model.findStation(stations, tidesSelection.stationId) : null
-  // Older tides.json files hold a place rather than a station.
+  // The file may also hold a place (weather.json's shape) instead of a station.
   readonly property bool hasOwnPlace: tidesSelection.latitude !== null && tidesSelection.longitude !== null
   readonly property var configuredLocationState: hasOwnPlace ? tidesSelection : weatherLocationState
   readonly property bool hasCoordinates: configuredLocationState.latitude !== null && configuredLocationState.longitude !== null
@@ -953,6 +953,18 @@ Panel {
               }
             }
           }
+        }
+
+        // ---- Attribution required by the data's CC BY 4.0 licence.
+        Text {
+          visible: !!root.tideReport
+          anchors.right: parent.right
+          anchors.rightMargin: Style.space(20)
+          text: "Predictions: Maritime Safety Queensland · data.qld.gov.au"
+          color: root.bar.foreground
+          opacity: 0.4
+          font.family: root.bar.fontFamily
+          font.pixelSize: Style.font.caption
         }
       }
     }

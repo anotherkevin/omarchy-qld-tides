@@ -80,8 +80,8 @@ function findStation(stations, id) {
   return null
 }
 
-// tides.json: {"station": "<id>", "name": ...} for a picked station. Older
-// files hold a place ({"name", "latitude", "longitude"}), which still works:
+// qldtides.json: {"station": "<id>", "name": ...} for a picked station. A
+// place ({"name", "latitude", "longitude"}, weather.json's shape) also works:
 // the panel follows the nearest station to it.
 function parseTidesFile(raw) {
   var place = parseLocationFile(raw)

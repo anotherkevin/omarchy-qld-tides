@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.woogy7.tides",
-  "name": "Tides",
+  "id": "io.github.kevinl-jumbo.qldtides",
+  "name": "QLD Tides",
   "version": "1.0.0",
-  "author": "Woogy7",
-  "description": "Tide times, heights and a scrubbable 24-hour tide curve for your beach",
-  "homepage": "https://github.com/Woogy7/omarchy-tides",
+  "author": "kevinl-jumbo",
+  "description": "Queensland tide predictions from Maritime Safety Queensland, with times, heights and a scrubbable 24-hour tide curve",
+  "homepage": "https://github.com/kevinl-jumbo/omarchy-qld-tides",
   "kinds": [
     "bar-widget"
   ],
@@ -13,8 +13,8 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Tides",
-    "description": "Wave icon in the bar; click for tide times, heights and a scrubbable tide curve",
+    "displayName": "QLD Tides",
+    "description": "Wave icon in the bar; click for Queensland tide times, heights and a scrubbable tide curve",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "center"

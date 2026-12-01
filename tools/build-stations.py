@@ -38,7 +38,7 @@ CKAN = "https://www.data.qld.gov.au/api/3/action/"
 HILO_TAG = "predicted high low data"
 HILO_SUFFIX = "-predicted-high-low-data"
 INTERVAL_SUFFIX = "-predicted-interval-data"
-USER_AGENT = "omarchy-tides-station-builder"
+USER_AGENT = "omarchy-qld-tides-station-builder"
 OUTPUT = Path(__file__).resolve().parent.parent / "stations.json"
 
 
