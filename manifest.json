@@ -17,6 +17,6 @@
     "description": "Wave icon in the bar; click for Queensland tide times, heights and a scrubbable tide curve",
     "category": "Info",
     "allowMultiple": false,
-    "defaultSection": "center"
+    "defaultSection": "centerEnd"
   }
 }

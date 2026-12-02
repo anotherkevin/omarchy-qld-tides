@@ -34,7 +34,7 @@ your Omarchy theme.
 omarchy plugin add https://github.com/anotherkevin/omarchy-qld-tides.git --enable
 ```
 
-The widget appears in the centre section of the bar. Move it wherever you like:
+The widget appears in centerEnd, beside the clock. Move it wherever you like:
 
 ```bash
 omarchy bar move io.github.kevinl-jumbo.qldtides --section right

@@ -42,8 +42,10 @@ BarWidget {
   }
 
   visible: panelLoader.item && panelLoader.item.label !== ""
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // A left or right bar is a narrow column. The wave is one icon, so the slot
+  // is the bar's thickness by one icon instead of a horizontal text pill.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? Style.bar.iconSlot : button.implicitHeight
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
@@ -66,6 +68,8 @@ BarWidget {
     text: panelLoader.item ? panelLoader.item.label : ""
     // Tooltip suppressed because the panel is the detail view.
     tooltipText: ""
+    fixedWidth: root.vertical ? root.barSize : -1
+    fixedHeight: root.vertical ? Style.bar.iconSlot : -1
 
     onPressed: function(b) {
       if (b === Qt.MiddleButton) root.refresh()
