@@ -37,7 +37,7 @@ omarchy plugin add https://github.com/anotherkevin/omarchy-qld-tides.git --enabl
 The widget appears in centerEnd, beside the clock. Move it wherever you like:
 
 ```bash
-omarchy bar move io.github.kevinl-jumbo.qldtides --section right
+omarchy bar move io.github.anotherkevin.qldtides --section right
 ```
 
 ## Station
@@ -68,7 +68,7 @@ the weather location.
 ## Remove
 
 ```bash
-omarchy plugin remove io.github.kevinl-jumbo.qldtides
+omarchy plugin remove io.github.anotherkevin.qldtides
 ```
 
 To also forget a picked station:

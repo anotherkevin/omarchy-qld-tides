@@ -8,8 +8,8 @@ import "Model.js" as Model
 
 Panel {
   id: root
-  moduleName: "io.github.kevinl-jumbo.qldtides"
-  ipcTarget: "io.github.kevinl-jumbo.qldtides"
+  moduleName: "io.github.anotherkevin.qldtides"
+  ipcTarget: "io.github.anotherkevin.qldtides"
 
   property var anchorItem: null
   property bool openedFromHotkey: false
