@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "kevinl-jumbo",
   "description": "Queensland tide predictions from Maritime Safety Queensland, with times, heights and a scrubbable 24-hour tide curve",
-  "homepage": "https://github.com/kevinl-jumbo/omarchy-qld-tides",
+  "homepage": "https://github.com/anotherkevin/omarchy-qld-tides",
   "kinds": [
     "bar-widget"
   ],

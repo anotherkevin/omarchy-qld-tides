@@ -31,7 +31,7 @@ your Omarchy theme.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/kevinl-jumbo/omarchy-qld-tides.git --enable
+omarchy plugin add https://github.com/anotherkevin/omarchy-qld-tides.git --enable
 ```
 
 The widget appears in the centre section of the bar. Move it wherever you like:
